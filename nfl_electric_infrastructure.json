@@ -1,0 +1,131 @@
+[
+  {
+    "team": "Arizona Cardinals",
+    "lat": 33.7576,
+    "lon": -112.2626,
+    "substations": [],
+    "transmission_lines": [],
+    "transformers": [],
+    "total_found": 0
+  },
+  {
+    "team": "Atlanta Falcons",
+    "lat": 34.1903,
+    "lon": -84.2913,
+    "substations": [],
+    "transmission_lines": [
+      {
+        "name": "Unnamed",
+        "type": "way",
+        "distance_m": 7071.9,
+        "voltage": "230000"
+      }
+    ],
+    "transformers": [],
+    "total_found": 1
+  },
+  {
+    "team": "Chicago Bears",
+    "lat": 42.1777,
+    "lon": -87.8656,
+    "substations": [],
+    "transmission_lines": [],
+    "transformers": [],
+    "total_found": 0
+  },
+  {
+    "team": "Cincinnati Bengals",
+    "lat": 39.0974,
+    "lon": -84.5131,
+    "substations": [],
+    "transmission_lines": [],
+    "transformers": [],
+    "total_found": 0
+  },
+  {
+    "team": "Dallas Cowboys",
+    "lat": 33.1535,
+    "lon": -96.8375,
+    "substations": [],
+    "transmission_lines": [],
+    "transformers": [],
+    "total_found": 0
+  },
+  {
+    "team": "Indianapolis Colts",
+    "lat": 40.0344,
+    "lon": -86.3206,
+    "substations": [],
+    "transmission_lines": [],
+    "transformers": [],
+    "total_found": 0
+  },
+  {
+    "team": "Kansas City Chiefs",
+    "lat": 39.0489,
+    "lon": -94.4848,
+    "substations": [],
+    "transmission_lines": [
+      {
+        "name": "Leeds - Southtown",
+        "type": "way",
+        "distance_m": 6183.9,
+        "voltage": "161000"
+      }
+    ],
+    "transformers": [],
+    "total_found": 1
+  },
+  {
+    "team": "New England Patriots",
+    "lat": 42.0909,
+    "lon": -71.2643,
+    "substations": [],
+    "transmission_lines": [],
+    "transformers": [],
+    "total_found": 0
+  },
+  {
+    "team": "New Orleans Saints",
+    "lat": 30.1183,
+    "lon": -90.0784,
+    "substations": [],
+    "transmission_lines": [],
+    "transformers": [],
+    "total_found": 0
+  },
+  {
+    "team": "Pittsburgh Steelers",
+    "lat": 40.4459,
+    "lon": -80.0151,
+    "substations": [],
+    "transmission_lines": [],
+    "transformers": [],
+    "total_found": 0
+  },
+  {
+    "team": "San Francisco 49ers",
+    "lat": 37.3382,
+    "lon": -121.9626,
+    "substations": [],
+    "transmission_lines": [],
+    "transformers": [],
+    "total_found": 0
+  },
+  {
+    "team": "Tampa Bay Buccaneers",
+    "lat": 27.9758,
+    "lon": -82.4581,
+    "substations": [],
+    "transmission_lines": [
+      {
+        "name": "Unnamed",
+        "type": "way",
+        "distance_m": 1705.5,
+        "voltage": "69000"
+      }
+    ],
+    "transformers": [],
+    "total_found": 1
+  }
+]

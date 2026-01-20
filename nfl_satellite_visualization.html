@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NFL Practice Facilities - Satellite Analysis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+        .card-image {
+            width: 100%;
+            height: 350px;
+            background: #f0f0f0;
+            overflow: hidden;
+        }
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .card-content {
+            padding: 20px;
+        }
+        .card-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 0.95em;
+            border-bottom: 1px solid #eee;
+        }
+        .stat-row:last-child {
+            border-bottom: none;
+        }
+        .stat-label {
+            font-weight: 600;
+            color: #555;
+        }
+        .stat-value {
+            color: #764ba2;
+            font-weight: bold;
+        }
+        .coordinates {
+            font-size: 0.85em;
+            color: #999;
+            margin-top: 12px;
+            font-family: monospace;
+        }
+        .map-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 15px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.9em;
+            transition: background 0.3s;
+        }
+        .map-link:hover {
+            background: #764ba2;
+        }
+        .satellite-note {
+            font-size: 0.8em;
+            color: #999;
+            margin-top: 10px;
+            font-style: italic;
+        }
+        .summary-table {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-top: 40px;
+        }
+        .summary-table h2 {
+            background: #667eea;
+            color: white;
+            padding: 20px;
+            margin: 0;
+            font-size: 1.5em;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th {
+            background: #f5f5f5;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 2px solid #ddd;
+        }
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        tr:hover {
+            background: #f9f9f9;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>NFL Practice Facilities - Satellite Analysis</h1>
+            <p>OpenStreetMap Land Use Data + Satellite Imagery - 0.25 Mile Radius</p>
+        </div>
+        
+        <div class="grid">
+
+            <div class="card">
+                <div class="card-image">
+                    <img src="nfl_satellite_images/Baltimore_Ravens.png" alt="Satellite view of Baltimore Ravens">
+                </div>
+                <div class="card-content">
+                    <div class="card-title">Baltimore Ravens</div>
+                    <div class="stat-row">
+                        <span class="stat-label">Features Found</span>
+                        <span class="stat-value">232</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Dominant Land Use</span>
+                        <span class="stat-value">Unknown</span>
+                    </div>
+                    <div class="coordinates">
+                        Lat: 39.428900, Lon: -76.806200
+                    </div>
+                    <a href="https://www.google.com/maps/@39.4289,-76.8062,500m/data=!3m1!1e3" target="_blank" class="map-link">
+                        Open in Google Maps
+                    </a>
+                    <p class="satellite-note">
+                        Satellite image at zoom 15 (0.25 mile radius buffer)
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">
+                    <img src="nfl_satellite_images/Buffalo_Bills.png" alt="Satellite view of Buffalo Bills">
+                </div>
+                <div class="card-content">
+                    <div class="card-title">Buffalo Bills</div>
+                    <div class="stat-row">
+                        <span class="stat-label">Features Found</span>
+                        <span class="stat-value">2</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Dominant Land Use</span>
+                        <span class="stat-value">Natural/Green</span>
+                    </div>
+                    <div class="coordinates">
+                        Lat: 42.778800, Lon: -78.736900
+                    </div>
+                    <a href="https://www.google.com/maps/@42.7788,-78.7369,500m/data=!3m1!1e3" target="_blank" class="map-link">
+                        Open in Google Maps
+                    </a>
+                    <p class="satellite-note">
+                        Satellite image at zoom 15 (0.25 mile radius buffer)
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">
+                    <img src="nfl_satellite_images/Chicago_Bears_placeholder.png" alt="Satellite view of Chicago Bears">
+                </div>
+                <div class="card-content">
+                    <div class="card-title">Chicago Bears</div>
+                    <div class="stat-row">
+                        <span class="stat-label">Features Found</span>
+                        <span class="stat-value">13</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Dominant Land Use</span>
+                        <span class="stat-value">Residential</span>
+                    </div>
+                    <div class="coordinates">
+                        Lat: 42.177700, Lon: -87.865600
+                    </div>
+                    <a href="https://www.google.com/maps/@42.1777,-87.8656,500m/data=!3m1!1e3" target="_blank" class="map-link">
+                        Open in Google Maps
+                    </a>
+                    <p class="satellite-note">
+                        Satellite image at zoom 15 (0.25 mile radius buffer)
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">
+                    <img src="nfl_satellite_images/Detroit_Lions.png" alt="Satellite view of Detroit Lions">
+                </div>
+                <div class="card-content">
+                    <div class="card-title">Detroit Lions</div>
+                    <div class="stat-row">
+                        <span class="stat-label">Features Found</span>
+                        <span class="stat-value">232</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Dominant Land Use</span>
+                        <span class="stat-value">Unknown</span>
+                    </div>
+                    <div class="coordinates">
+                        Lat: 42.262100, Lon: -83.212400
+                    </div>
+                    <a href="https://www.google.com/maps/@42.2621,-83.2124,500m/data=!3m1!1e3" target="_blank" class="map-link">
+                        Open in Google Maps
+                    </a>
+                    <p class="satellite-note">
+                        Satellite image at zoom 15 (0.25 mile radius buffer)
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">
+                    <img src="nfl_satellite_images/Green_Bay_Packers.png" alt="Satellite view of Green Bay Packers">
+                </div>
+                <div class="card-content">
+                    <div class="card-title">Green Bay Packers</div>
+                    <div class="stat-row">
+                        <span class="stat-label">Features Found</span>
+                        <span class="stat-value">164</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Dominant Land Use</span>
+                        <span class="stat-value">Unknown</span>
+                    </div>
+                    <div class="coordinates">
+                        Lat: 44.501100, Lon: -88.062600
+                    </div>
+                    <a href="https://www.google.com/maps/@44.5011,-88.0626,500m/data=!3m1!1e3" target="_blank" class="map-link">
+                        Open in Google Maps
+                    </a>
+                    <p class="satellite-note">
+                        Satellite image at zoom 15 (0.25 mile radius buffer)
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">
+                    <img src="nfl_satellite_images/Houston_Texans.png" alt="Satellite view of Houston Texans">
+                </div>
+                <div class="card-content">
+                    <div class="card-title">Houston Texans</div>
+                    <div class="stat-row">
+                        <span class="stat-label">Features Found</span>
+                        <span class="stat-value">7</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Dominant Land Use</span>
+                        <span class="stat-value">Unknown</span>
+                    </div>
+                    <div class="coordinates">
+                        Lat: 29.759700, Lon: -95.186400
+                    </div>
+                    <a href="https://www.google.com/maps/@29.7597,-95.1864,500m/data=!3m1!1e3" target="_blank" class="map-link">
+                        Open in Google Maps
+                    </a>
+                    <p class="satellite-note">
+                        Satellite image at zoom 15 (0.25 mile radius buffer)
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">
+                    <img src="nfl_satellite_images/Jacksonville_Jaguars.png" alt="Satellite view of Jacksonville Jaguars">
+                </div>
+                <div class="card-content">
+                    <div class="card-title">Jacksonville Jaguars</div>
+                    <div class="stat-row">
+                        <span class="stat-label">Features Found</span>
+                        <span class="stat-value">63</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Dominant Land Use</span>
+                        <span class="stat-value">Unknown</span>
+                    </div>
+                    <div class="coordinates">
+                        Lat: 30.324200, Lon: -81.637100
+                    </div>
+                    <a href="https://www.google.com/maps/@30.3242,-81.6371,500m/data=!3m1!1e3" target="_blank" class="map-link">
+                        Open in Google Maps
+                    </a>
+                    <p class="satellite-note">
+                        Satellite image at zoom 15 (0.25 mile radius buffer)
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">
+                    <img src="nfl_satellite_images/Las_Vegas_Raiders.png" alt="Satellite view of Las Vegas Raiders">
+                </div>
+                <div class="card-content">
+                    <div class="card-title">Las Vegas Raiders</div>
+                    <div class="stat-row">
+                        <span class="stat-label">Features Found</span>
+                        <span class="stat-value">83</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Dominant Land Use</span>
+                        <span class="stat-value">Unknown</span>
+                    </div>
+                    <div class="coordinates">
+                        Lat: 36.015600, Lon: -114.978200
+                    </div>
+                    <a href="https://www.google.com/maps/@36.0156,-114.9782,500m/data=!3m1!1e3" target="_blank" class="map-link">
+                        Open in Google Maps
+                    </a>
+                    <p class="satellite-note">
+                        Satellite image at zoom 15 (0.25 mile radius buffer)
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">
+                    <img src="nfl_satellite_images/Miami_Dolphins.png" alt="Satellite view of Miami Dolphins">
+                </div>
+                <div class="card-content">
+                    <div class="card-title">Miami Dolphins</div>
+                    <div class="stat-row">
+                        <span class="stat-label">Features Found</span>
+                        <span class="stat-value">78</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Dominant Land Use</span>
+                        <span class="stat-value">Natural/Green</span>
+                    </div>
+                    <div class="coordinates">
+                        Lat: 25.958100, Lon: -80.238900
+                    </div>
+                    <a href="https://www.google.com/maps/@25.9581,-80.2389,500m/data=!3m1!1e3" target="_blank" class="map-link">
+                        Open in Google Maps
+                    </a>
+                    <p class="satellite-note">
+                        Satellite image at zoom 15 (0.25 mile radius buffer)
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">
+                    <img src="nfl_satellite_images/New_England_Patriots.png" alt="Satellite view of New England Patriots">
+                </div>
+                <div class="card-content">
+                    <div class="card-title">New England Patriots</div>
+                    <div class="stat-row">
+                        <span class="stat-label">Features Found</span>
+                        <span class="stat-value">62</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Dominant Land Use</span>
+                        <span class="stat-value">Unknown</span>
+                    </div>
+                    <div class="coordinates">
+                        Lat: 42.090900, Lon: -71.264300
+                    </div>
+                    <a href="https://www.google.com/maps/@42.0909,-71.2643,500m/data=!3m1!1e3" target="_blank" class="map-link">
+                        Open in Google Maps
+                    </a>
+                    <p class="satellite-note">
+                        Satellite image at zoom 15 (0.25 mile radius buffer)
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">
+                    <img src="nfl_satellite_images/Carolina_Panthers.png" alt="Satellite view of Carolina Panthers">
+                </div>
+                <div class="card-content">
+                    <div class="card-title">Carolina Panthers</div>
+                    <div class="stat-row">
+                        <span class="stat-label">Features Found</span>
+                        <span class="stat-value">189</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Dominant Land Use</span>
+                        <span class="stat-value">Unknown</span>
+                    </div>
+                    <div class="coordinates">
+                        Lat: 35.135300, Lon: -80.852400
+                    </div>
+                    <a href="https://www.google.com/maps/@35.1353,-80.8524,500m/data=!3m1!1e3" target="_blank" class="map-link">
+                        Open in Google Maps
+                    </a>
+                    <p class="satellite-note">
+                        Satellite image at zoom 15 (0.25 mile radius buffer)
+                    </p>
+                </div>
+            </div>
+
+        </div>
+        
+        <div class="summary-table">
+            <h2>Summary Statistics</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Team</th>
+                        <th>Total Features</th>
+                        <th>Dominant Land Use</th>
+                        <th>Data Quality</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td><strong>Baltimore Ravens</strong></td>
+                        <td>232</td>
+                        <td>Unknown</td>
+                        <td>High</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Detroit Lions</strong></td>
+                        <td>232</td>
+                        <td>Unknown</td>
+                        <td>High</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Carolina Panthers</strong></td>
+                        <td>189</td>
+                        <td>Unknown</td>
+                        <td>High</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Green Bay Packers</strong></td>
+                        <td>164</td>
+                        <td>Unknown</td>
+                        <td>High</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Las Vegas Raiders</strong></td>
+                        <td>83</td>
+                        <td>Unknown</td>
+                        <td>Medium</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Miami Dolphins</strong></td>
+                        <td>78</td>
+                        <td>Natural/Green</td>
+                        <td>Medium</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Jacksonville Jaguars</strong></td>
+                        <td>63</td>
+                        <td>Unknown</td>
+                        <td>Medium</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>New England Patriots</strong></td>
+                        <td>62</td>
+                        <td>Unknown</td>
+                        <td>Medium</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Chicago Bears</strong></td>
+                        <td>13</td>
+                        <td>Residential</td>
+                        <td>Low</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Houston Texans</strong></td>
+                        <td>7</td>
+                        <td>Unknown</td>
+                        <td>Low</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Buffalo Bills</strong></td>
+                        <td>2</td>
+                        <td>Natural/Green</td>
+                        <td>Low</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
